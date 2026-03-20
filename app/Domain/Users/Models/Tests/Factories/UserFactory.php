@@ -1,8 +1,10 @@
 <?php
 
-namespace Database\Factories;
+declare(strict_types=1);
 
-use App\Models\User;
+namespace App\Domain\Users\Models\Tests\Factories;
+
+use App\Domain\Users\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
