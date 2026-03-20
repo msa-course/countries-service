@@ -37,4 +37,11 @@ return [
         ],
     ],
 
+    'weather_service' => [
+        'base_url' => env('WEATHER_SERVICE_URL'),
+    ],
+
+    'rest_countries_service' => [
+        'base_url' => env('REST_COUNTRIES_BASE_URL'),
+    ],
 ];
