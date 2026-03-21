@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Providers;
 
 use App\Domain\Apis\CountriesInfoService\CountriesInfoApi;
@@ -14,15 +16,15 @@ class ExternalServicesProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(CountriesInfoApi::class, function () {
-            $config = config('services.rest_countries_service');
+            $baseUrl = config()->string('services.rest_countries_service.base_url');
 
-            return new CountriesInfoApi(baseUrl: $config->string('base_url'));
+            return new CountriesInfoApi($baseUrl);
         });
 
         $this->app->bind(WeatherApi::class, function () {
-            $config = config('services.weather_service');
+            $baseUrl = config()->string('services.weather_service.base_url');
 
-            return new WeatherApi(baseUrl: $config->string('base_url'));
+            return new WeatherApi($baseUrl);
         });
     }
 

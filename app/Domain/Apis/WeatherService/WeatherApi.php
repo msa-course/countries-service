@@ -24,7 +24,7 @@ class WeatherApi extends BaseApi
                 ->acceptJson()
                 ->timeout(5)
                 ->throw()
-                ->get('/weather', ['lat' => $lat, 'lon' => $lon]),
+                ->get('/api/weather', ['lat' => $lat, 'lon' => $lon]),
 
             then: fn (Response $response) => WeatherResponse::from($response->json())
         );
