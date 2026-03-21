@@ -24,7 +24,7 @@ class CountriesInfoApi extends BaseApi
                 ->acceptJson()
                 ->timeout(5)
                 ->throw()
-                ->get('/name/'.urlencode($name), ['fields' => 'name,capital,latlng,population,languages']),
+                ->get('/name/'.urlencode($name), ['fields' => 'name,capital,latlng,population,languages,capitalInfo']),
 
             then: fn (Response $response) => CountryInfoResponse::from($response->json()[0])
         );

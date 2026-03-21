@@ -17,9 +17,9 @@ class CountryInfoResponse extends Data
     public function __construct(
         #[MapInputName('capital.0')]
         public ?string $capital,
-        #[MapInputName('latlng.0')]
+        #[MapInputName('capitalInfo.latlng.0')]
         public ?float $lat,
-        #[MapInputName('latlng.1')]
+        #[MapInputName('capitalInfo.latlng.1')]
         public ?float $lon,
         public ?int $population,
         #[WithCast(IndexedArrayCast::class)]
