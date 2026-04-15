@@ -10,13 +10,16 @@ use App\Domain\Countries\Data\WeatherData;
 use App\Domain\Countries\Models\Country;
 use Exception;
 
-class GetWeather
+readonly class GetWeather
 {
     public function __construct(
         private CountriesInfoApi $countriesInfoApi,
         private WeatherApi $weatherApi,
     ) {}
 
+    /**
+     * @throws Exception
+     */
     public function execute(int $countryId): WeatherData
     {
         $country = Country::query()->findOrFail($countryId);

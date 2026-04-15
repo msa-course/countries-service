@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Domain\Countries\Actions\CreateCountry;
+use App\Domain\Countries\Actions\DeleteCountry;
 use App\Domain\Countries\Actions\GetWeather;
-use App\Domain\Countries\Enums\CountryStatus;
+use App\Domain\Countries\Actions\UpdateCountry;
 use App\Domain\Countries\Models\Country;
+use App\Http\Requests\PatchCountryRequest;
 use App\Http\Requests\StoreCountryRequest;
+use Exception;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class CountriesController
 {
@@ -32,28 +33,23 @@ class CountriesController
         return response()->json($action->execute($validated), status: 201);
     }
 
-    public function update(int $id, Request $request): JsonResponse
+    public function update(int $id, PatchCountryRequest $request, UpdateCountry $action): JsonResponse
     {
-        $validated = $request->validate([
-            'name' => ['sometimes', 'string', 'max:255'],
-            'status' => ['sometimes', 'string', Rule::enum(CountryStatus::class)],
-            'rating' => ['sometimes', 'nullable', 'integer', 'min:1', 'max:10'],
-            'notes' => ['sometimes', 'nullable', 'string'],
-        ]);
+        $validated = $request->validated();
 
-        $country = Country::query()->findOrFail($id);
-        $country->update($validated);
-
-        return response()->json($country);
+        return response()->json($action->execute($id, $validated));
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(int $id, DeleteCountry $action): JsonResponse
     {
-        Country::destroy($id);
+        $action->execute($id);
 
         return response()->json(null, 204);
     }
 
+    /**
+     * @throws Exception
+     */
     public function weather(int $id, GetWeather $action): JsonResponse
     {
         return response()->json($action->execute($id));
