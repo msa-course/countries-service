@@ -5,11 +5,8 @@
          colors="true"
 >
     <testsuites>
-        <testsuite name="Component">
-            <directory suffix="ComponentTest.php">./app</directory>
-        </testsuite>
-        <testsuite name="Integration">
-            <directory suffix="IntegrationTest.php">./app</directory>
+        <testsuite name="Feature">
+            <directory suffix="FeatureTest.php">./app</directory>
         </testsuite>
         <testsuite name="Unit">
             <directory suffix="UnitTest.php">./app</directory>
