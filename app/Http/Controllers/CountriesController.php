@@ -4,38 +4,54 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Domain\Countries\Actions\CreateCountry;
+use App\Domain\Countries\Actions\DeleteCountry;
+use App\Domain\Countries\Actions\GetWeather;
+use App\Domain\Countries\Actions\UpdateCountry;
+use App\Domain\Countries\Models\Country;
+use App\Http\Requests\PatchCountryRequest;
+use App\Http\Requests\StoreCountryRequest;
+use Exception;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class CountriesController
 {
     public function index(): JsonResponse
     {
-        // TODO
+        return response()->json(Country::all());
     }
 
-    public function show(): JsonResponse
+    public function show(int $id): JsonResponse
     {
-        // TODO
+        return response()->json(Country::query()->findOrFail($id));
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(StoreCountryRequest $request, CreateCountry $action): JsonResponse
     {
-        // TODO
+        $validated = $request->validated();
+
+        return response()->json($action->execute($validated), status: 201);
     }
 
-    public function update(Request $request): JsonResponse
+    public function update(int $id, PatchCountryRequest $request, UpdateCountry $action): JsonResponse
     {
-        // TODO
+        $validated = $request->validated();
+
+        return response()->json($action->execute($id, $validated));
     }
 
-    public function destroy(): JsonResponse
+    public function destroy(int $id, DeleteCountry $action): JsonResponse
     {
-        // TODO
+        $action->execute($id);
+
+        return response()->json(null, 204);
     }
 
-    public function weather(): JsonResponse
+    /**
+     * @throws Exception
+     */
+    public function weather(int $id, GetWeather $action): JsonResponse
     {
-        // TODO
+        return response()->json($action->execute($id));
     }
 }
