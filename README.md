@@ -24,4 +24,17 @@ composer test
 composer run dev
 ```
 
+## Подключение к MCP серверу
+
+```json
+{
+    "mcpServers": {
+        "countries": {
+            "command": "php",
+            "args": ["/Users/user/change-me/path-to/countries-service/artisan", "mcp:start", "countries"]
+        }
+    }
+}
+```
+
 

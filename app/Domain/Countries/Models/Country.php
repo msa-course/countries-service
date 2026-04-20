@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Countries\Models;
 
 use App\Domain\Countries\Enums\CountryStatus;
+use App\Domain\Countries\Models\Tests\Factories\CountryFactory;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 
@@ -29,4 +30,9 @@ class Country extends Model
     protected $casts = [
         'status' => CountryStatus::class,
     ];
+
+    public static function factory(): CountryFactory
+    {
+        return CountryFactory::new();
+    }
 }

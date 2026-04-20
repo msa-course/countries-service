@@ -10,7 +10,7 @@ use App\Domain\Countries\Data\WeatherData;
 use App\Domain\Countries\Models\Country;
 use Exception;
 
-readonly class GetWeather
+class GetWeather
 {
     public function __construct(
         private CountriesInfoApi $countriesInfoApi,
