@@ -8,17 +8,30 @@ use App\Domain\Countries\Actions\CreateCountry;
 use App\Domain\Countries\Actions\DeleteCountry;
 use App\Domain\Countries\Actions\GetWeather;
 use App\Domain\Countries\Actions\UpdateCountry;
+use App\Domain\Countries\Enums\CountryStatus;
 use App\Domain\Countries\Models\Country;
 use App\Http\Requests\PatchCountryRequest;
 use App\Http\Requests\StoreCountryRequest;
 use Exception;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class CountriesController
 {
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
-        return response()->json(Country::all());
+        $validated = $request->validate([
+            'status' => ['nullable', Rule::enum(CountryStatus::class)],
+        ]);
+
+        $countries = Country::query();
+
+        if (isset($validated['status'])) {
+            $countries->where('status', $validated['status']);
+        }
+
+        return response()->json($countries->get());
     }
 
     public function show(int $id): JsonResponse
